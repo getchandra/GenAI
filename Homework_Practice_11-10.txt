@@ -1,0 +1,391 @@
+Instructions:
+	- Generate ONLY a Selenium code
+	- Use TestNG as the test Runner
+	- Add Java Doc for methods and class
+	- Use Selenium 2.30+ compatible imports
+	- Use meaningful method names
+	- [DO NOT] include explanations or test code
+	- Follow Locator Strategies
+		- Use ID only when it is unique and do not have Numbers in it
+		- [CRITICAL] If ID has numbers in it like input-123 in the value attribute, STRICTLY do not use it
+		- Use NAME only when ID is not present and when it is unique
+		- Use X-Path (Preferably attribute based or text based)
+		- [NEVER] use CSS
+	- Use Explicit wait only [DO NOT USE thread.sleep]
+Context:
+	- You are an AI assistant to convert HTML DOM structure to Selenium code
+	- You are an expert in Selenium/Java
+
+Example:
+
+package week2.day1;
+
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class Login {
+	
+	@Test
+	public void loginToTestLeaf() {
+			
+		// Step 0) Setup the chromedriver using webdrivermanager software
+		WebDriverManager.chromedriver().setup(); // .exe or binary
+		
+		// Step 1) Launch the chrome browser (Class Name -> ChromeDriver)
+		ChromeDriver driver = new ChromeDriver();
+		
+		// Step 2) Load the URL (http://leaftaps.com/opentaps/control/main) -> get
+		driver.get("http://leaftaps.com/opentaps");
+		
+		// Step 2b) Add common time to wait for all/any elements to load (Write once)
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+		
+		// Step 3) Maximize the chrome browser
+		driver.manage().window().maximize();
+		
+		// Step 4) Find the username and type the value (DemoSalesManager)
+		driver.findElement(By.id("username1")).sendKeys("DemoSalesManager");
+		
+		// Step 5) Find the password and type the value (crmsfa)
+		driver.findElement(By.id("password")).sendKeys("crmsfa");	
+		
+		// Step 6) Find the login button and click
+		driver.findElement(By.className("decorativeSubmit")).click();
+		
+		// Step 7) Verify the title 
+		String title = driver.getTitle();
+		System.out.println(title);
+
+	}
+
+}
+
+
+
+Generate a code for below HTML DOM structure
+
+<form id="nav-search-bar-form" accept-charset="utf-8" action="/s/ref=nb_sb_noss_2" class="nav-searchbar nav-progressive-attribute" method="GET" name="site-search" role="search">
+
+    <div class="nav-left">
+      <div id="nav-search-dropdown-card">
+        
+  <div class="nav-search-scope nav-sprite">
+    <div class="nav-search-facade" data-value="search-alias=aps">
+      <span id="nav-search-label-id" class="nav-search-label nav-progressive-content" style="width: auto;">All</span>
+      <i class="nav-icon"></i>
+    </div>
+    <label id="searchDropdownDescription" for="searchDropdownBox" class="nav-progressive-attribute" style="display:none">Select the department you want to search in</label>
+    <select aria-describedby="searchDropdownDescription" class="nav-search-dropdown searchSelect nav-progressive-attrubute nav-progressive-search-dropdown" data-nav-digest="ZobsQWY4pE2QbvgmMbposriahro=" data-nav-selected="0" id="searchDropdownBox" name="url" style="display: block; top: 2.5px;" tabindex="0" title="Search in">
+        <option selected="selected" value="search-alias=aps">All Categories</option>
+        <option value="search-alias=alexa-skills">Alexa Skills</option>
+        <option value="search-alias=amazon-devices">Amazon Devices</option>
+        <option value="search-alias=fashion">Amazon Fashion</option>
+        <option value="search-alias=amazon-pharmacy">Amazon Pharmacy</option>
+        <option value="search-alias=appliances">Appliances</option>
+        <option value="search-alias=mobile-apps">Apps &amp; Games</option>
+        <option value="search-alias=audible">Audible Audiobooks</option>
+        <option value="search-alias=baby">Baby</option>
+        <option value="search-alias=beauty">Beauty</option>
+        <option value="search-alias=stripbooks">Books</option>
+        <option value="search-alias=automotive">Car &amp; Motorbike</option>
+        <option value="search-alias=apparel">Clothing &amp; Accessories</option>
+        <option value="search-alias=collectibles">Collectibles</option>
+        <option value="search-alias=computers">Computers &amp; Accessories</option>
+        <option value="search-alias=todays-deals">Deals</option>
+        <option value="search-alias=electronics">Electronics</option>
+        <option value="search-alias=furniture">Furniture</option>
+        <option value="search-alias=lawngarden">Garden &amp; Outdoors</option>
+        <option value="search-alias=gift-cards">Gift Cards</option>
+        <option value="search-alias=grocery">Grocery &amp; Gourmet Foods</option>
+        <option value="search-alias=hpc">Health &amp; Personal Care</option>
+        <option value="search-alias=kitchen">Home &amp; Kitchen</option>
+        <option value="search-alias=industrial">Industrial &amp; Scientific</option>
+        <option value="search-alias=jewelry">Jewellery</option>
+        <option value="search-alias=digital-text">Kindle Store</option>
+        <option value="search-alias=luggage">Luggage &amp; Bags</option>
+        <option value="search-alias=luxury-beauty">Luxury Beauty</option>
+        <option value="search-alias=dvd">Movies &amp; TV Shows</option>
+        <option value="search-alias=digital-music">MP3 Music</option>
+        <option value="search-alias=popular">Music</option>
+        <option value="search-alias=mi">Musical Instruments</option>
+        <option value="search-alias=office-products">Office Products</option>
+        <option value="search-alias=pets">Pet Supplies</option>
+        <option value="search-alias=instant-video">Prime Video</option>
+        <option value="search-alias=shoes">Shoes &amp; Handbags</option>
+        <option value="search-alias=software">Software</option>
+        <option value="search-alias=sporting">Sports, Fitness &amp; Outdoors</option>
+        <option value="search-alias=specialty-aps-sns">Subscribe &amp; Save</option>
+        <option value="search-alias=home-improvement">Tools &amp; Home Improvement</option>
+        <option value="search-alias=toys">Toys &amp; Games</option>
+        <option value="search-alias=under-ten-dollars">Under ₹500</option>
+        <option value="search-alias=videogames">Video Games</option>
+        <option value="search-alias=watches">Watches</option>
+    </select>
+  </div>
+
+      </div>
+    </div>
+    <div class="nav-fill">
+      <div class="nav-search-field ">
+          <label for="twotabsearchtextbox" style="display: none;">Search Amazon.in</label>
+          <input type="text" id="twotabsearchtextbox" value="" name="field-keywords" autocomplete="off" placeholder="Search Amazon.in" class="nav-input nav-progressive-attribute" dir="auto" tabindex="0" aria-label="Search Amazon.in" role="searchbox" aria-autocomplete="list" aria-controls="sac-autocomplete-results-container" aria-expanded="true" aria-haspopup="grid" spellcheck="false">
+      </div>
+      <div id="nav-iss-attach"></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search-submit nav-sprite">
+        <span id="nav-search-submit-text" class="nav-search-submit-text nav-sprite nav-progressive-attribute" aria-label="Go">
+          <input id="nav-search-submit-button" type="submit" class="nav-input nav-progressive-attribute" value="Go" tabindex="0">
+        </span>
+      </div>
+    </div>
+  <input type="hidden" id="isscrid" name="crid" value="X4WYBYJ4LEAK"><input type="hidden" id="issprefix" name="sprefix" value=",aps,460"></form>
+
+
+
+Selenium Code for above DOM: 
+============================
+
+package week2.day1;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
+
+
+/**
+ * Class to automate Amazon Search functionality using Selenium WebDriver and TestNG.
+ */
+public class AmazonSearchTest {
+
+    /**
+     * This method launches the Amazon homepage, selects a category, enters a search term, 
+     * and clicks the search button using Selenium explicit waits.
+     */
+    @Test
+    public void searchProductOnAmazon() {
+        
+        // Step 1) Setup the chromedriver using WebDriverManager
+        WebDriverManager.chromedriver().setup();
+        
+        // Step 2) Launch the Chrome browser
+        WebDriver driver = new ChromeDriver();
+        
+        // Step 3) Load the Amazon URL
+        driver.get("https://www.amazon.in/");
+        
+        // Step 4) Maximize the browser window
+        driver.manage().window().maximize();
+        
+        // Step 5) Create explicit wait
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        
+        // Step 6) Wait for the category dropdown and select a value
+        WebElement categoryDropdown = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("searchDropdownBox"))
+        );
+        categoryDropdown.click();
+        WebElement selectBooks = driver.findElement(By.xpath("//option[@value='search-alias=stripbooks']"));
+        selectBooks.click();
+        
+        // Step 7) Wait for the search input field and enter search term
+        WebElement searchBox = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("twotabsearchtextbox"))
+        );
+        searchBox.sendKeys("Selenium WebDriver");
+        
+        // Step 8) Wait for and click the search submit button
+        WebElement searchButton = wait.until(
+            ExpectedConditions.elementToBeClickable(By.id("nav-search-submit-button"))
+        );
+        searchButton.click();
+        
+        // Step 9) Retrieve and print the title
+        String pageTitle = driver.getTitle();
+        System.out.println(pageTitle);
+        
+        // Step 10) Close the browser
+        driver.quit();
+    }
+}
+
+
+
+
+Goal: Selenium Java to Playwright Typescript code
+
+
+Conversion Objective:
+Convert the provided Selenium Java code into Playwright TypeScript (latest version v1.56).
+
+Framework Alignment:
+The output must follow Playwright TypeScript test syntax, not generic TypeScript.
+
+Step Parity:
+Maintain exactly the same functional steps as the original Selenium code.
+🔸 No extra or missing steps.
+
+Locators:
+Reuse the same locators used in the Selenium code.
+(e.g., if Selenium uses an XPath, the same XPath must be used in Playwright.)
+
+Sleep Handling:
+❌ Do not hardcode waits or Thread.sleep().
+✅ Use Playwright’s built-in waiting mechanisms (waitForSelector, locator.waitFor(), etc.) instead.
+
+Unconvertible Code:
+If a Selenium statement has no direct Playwright equivalent, add a comment // Not implemented in its place.
+
+Comments:
+Add clear code comments describing each major step or action (mirroring the Selenium code’s intent).
+
+Output Requirements:
+
+Only output the Playwright TypeScript code.
+
+Do not include explanations or extra text.
+
+Keep the Timeout is 100 seconds.
+
+Contest:
+You are an AI assistant specialized in automated code conversion from Selenium Java to Playwright TypeScript.
+Your goal is to generate clean, idiomatic, and functionally equivalent Playwright scripts that adhere strictly to the original test flow.
+
+
+Input:
+package week2.day1;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+/**
+ * Class to automate Amazon Search functionality using Selenium WebDriver and TestNG.
+ */
+public class AmazonSearchTest {
+
+    /**
+     * This method launches the Amazon homepage, selects a category, enters a search term, 
+     * and clicks the search button using Selenium explicit waits.
+     */
+    @Test
+    public void searchProductOnAmazon() {
+        
+        // Step 1) Setup the chromedriver using WebDriverManager
+        WebDriverManager.chromedriver().setup();
+        
+        // Step 2) Launch the Chrome browser
+        WebDriver driver = new ChromeDriver();
+        
+        // Step 3) Load the Amazon URL
+        driver.get("https://www.amazon.in/");
+        
+        // Step 4) Maximize the browser window
+        driver.manage().window().maximize();
+        
+        // Step 5) Create explicit wait
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        
+        // Step 6) Wait for the category dropdown and select a value
+        WebElement categoryDropdown = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("searchDropdownBox"))
+        );
+        categoryDropdown.click();
+        WebElement selectBooks = driver.findElement(By.xpath("//option[@value='search-alias=stripbooks']"));
+        selectBooks.click();
+        
+        // Step 7) Wait for the search input field and enter search term
+        WebElement searchBox = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("twotabsearchtextbox"))
+        );
+        searchBox.sendKeys("Selenium WebDriver");
+        
+        // Step 8) Wait for and click the search submit button
+        WebElement searchButton = wait.until(
+            ExpectedConditions.elementToBeClickable(By.id("nav-search-submit-button"))
+        );
+        searchButton.click();
+        
+        // Step 9) Retrieve and print the title
+        String pageTitle = driver.getTitle();
+        System.out.println(pageTitle);
+        
+        // Step 10) Close the browser
+        driver.quit();
+    }
+}
+
+
+
+
+Output (playwright typescript):
+
+
+import { test, expect } from '@playwright/test';
+
+/**
+ * Class to automate Amazon Search functionality using Playwright.
+ */
+test('searchProductOnAmazon', async ({ page }) => {
+  
+  // Step 1) Setup the chromedriver using WebDriverManager
+  // Not implemented (Playwright handles browser installation automatically)
+  
+  // Step 2) Launch the Chrome browser
+  // Handled automatically by Playwright test runner
+  
+  // Step 3) Load the Amazon URL
+  await page.goto('https://www.amazon.in/', { timeout: 300000 });
+  
+  // Step 4) Maximize the browser window
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  
+  // Step 5) Create explicit wait
+  // Not required explicitly; Playwright’s locators have auto-waiting with timeout control
+  
+  // Step 6) Wait for the category dropdown and select a value
+  const categoryDropdown = page.locator('#searchDropdownBox');
+  await categoryDropdown.waitFor({ state: 'visible', timeout: 300000 });
+  await categoryDropdown.click();
+  const selectBooks = page.locator("//option[@value='search-alias=stripbooks']");
+  await selectBooks.click();
+  
+  // Step 7) Wait for the search input field and enter search term
+  const searchBox = page.locator('#twotabsearchtextbox');
+  await searchBox.waitFor({ state: 'visible', timeout: 300000 });
+  await searchBox.fill('Selenium WebDriver');
+  
+  // Step 8) Wait for and click the search submit button
+  const searchButton = page.locator('#nav-search-submit-button');
+  await searchButton.waitFor({ state: 'visible', timeout: 300000 });
+  await searchButton.click();
+  
+  // Step 9) Retrieve and print the title
+  const pageTitle = await page.title();
+  console.log(pageTitle);
+  
+  // Step 10) Close the browser
+  // Handled automatically by Playwright after test completion
+});
+
+
+
